@@ -1,0 +1,20 @@
+name: Envoi Alerte Email
+on:
+  repository_dispatch:
+    types: [temp_alert]
+
+jobs:
+  email:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Envoyer le mail
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          username: ${{ secrets.EMAIL_USER }}
+          password: ${{ secrets.EMAIL_PASS }}
+          subject: "⚠️ ALERTE : Température critique !"
+          body: "Alerte ! L'ESP32 a détecté une température de ${{ github.event.client_payload.temperature }}°C."
+          to: VOTRE_EMAIL_QUI_RECOIT@gmail.com
+          from: Mon Système IoT
